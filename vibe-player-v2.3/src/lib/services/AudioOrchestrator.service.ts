@@ -103,6 +103,7 @@ export class AudioOrchestrator {
         isPlayable: true,
         audioBuffer: audioBuffer,
         error: null,
+        status: "ready",
       }));
       statusStore.set({
         isLoading: false,
