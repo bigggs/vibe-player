@@ -320,6 +320,23 @@ describe("Controls.svelte", () => {
       expect(screen.getByTestId("gain-slider-input")).toBeDisabled();
     });
 
+    it("disables controls when player is playable but status is loading", async () => {
+      render(Controls);
+      act(() => {
+        actualMockPlayerStore.set({
+          ...get(actualMockPlayerStore),
+          isPlayable: true,
+          status: "loading",
+        });
+      });
+      await act();
+
+      expect(screen.getByRole("button", { name: /Play/i })).toBeDisabled();
+      expect(screen.getByTestId("speed-slider-input")).toBeDisabled();
+      expect(screen.getByTestId("pitch-slider-input")).toBeDisabled();
+      expect(screen.getByTestId("gain-slider-input")).toBeDisabled();
+    });
+
     it("enables controls when playerStore.isPlayable is true", () => {
       act(() => {
         const playerStoreModule = vi.importActual<any>(
